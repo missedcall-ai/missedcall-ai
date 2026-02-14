@@ -598,7 +598,12 @@
             const phone = document.getElementById('phoneInput').value;
             const email = document.getElementById('emailInput').value;
             
-            // Store
+            // Send email notification
+            const subject = 'NEW SIGNUP: ' + email;
+            const body = 'New MissedCall.ai signup!\n\nPhone: ' + phone + '\nEmail: ' + email + '\nDate: ' + new Date().toISOString();
+            window.location.href = 'mailto:chungbawt@yahoo.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+            
+            // Also store locally
             const waitlist = JSON.parse(localStorage.getItem('missedcall_waitlist') || '[]');
             waitlist.push({phone, email, date: new Date().toISOString()});
             localStorage.setItem('missedcall_waitlist', JSON.stringify(waitlist));
